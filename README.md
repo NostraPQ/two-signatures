@@ -1,8 +1,10 @@
+<p align="center"><img src="banner.png" alt="Two signatures, from block one" width="100%"></p>
+
 # Two signatures, from block one
 
-*How Nostra plans to sign payments for the quantum era. A design note from the Nostra team, December 2026.*
+*How Nostra signs payments for the quantum era. A design note from the Nostra team, 4 December 2026, before the networks opened. The numbers left open then are decided now: [nostra.sh/coin](https://nostra.sh/coin) and the [protocol](https://github.com/NostraPQ/nostra-chain/blob/main/docs/protocol.md).*
 
-Nostra is a proof-of-work layer 1 for the quantum era. It's in development, and it will start as a testnet. This note explains the choice at its heart: every payment will carry two post-quantum signatures, built on different maths, and both must be valid.
+Nostra is a proof-of-work layer 1 for the quantum era. This note explains the choice at its heart: every payment carries two post-quantum signatures, built on different maths, and both must be valid.
 
 ## The problem
 
@@ -25,11 +27,11 @@ In August 2024 NIST published three finished post-quantum standards [3]. Two of 
 
 A chain that starts with elliptic curves can add new kinds of signature later. But that takes a change to its rules that every node must accept. And the coins already sitting behind old keys don't move by themselves: every owner has to send them to a new address in time. Coins whose owners have lost their keys, or never come back, stay behind the old keys.
 
-Nostra has no such past. Its signatures will be post-quantum from block one, so there's nothing to move.
+Nostra has no such past. Its signatures have been post-quantum since block one, so there's nothing to move.
 
 ## Two signatures, two kinds of maths
 
-Every payment on Nostra will carry two signatures:
+Every payment on Nostra carries two signatures:
 
 | | ML-DSA-65 | SLH-DSA-SHA2-128s |
 |---|---|---|
@@ -58,10 +60,6 @@ So a block holds fewer payments, and every node stores and sends more data. We t
 - **Making blocks takes nothing but hashes.** In proof of work, miners compete on a hash puzzle, the part of cryptography that holds up best against quantum computers. Signatures guard the coins. In proof of stake, the votes that choose each block are signatures too, so a break in signatures would reach the rules that make blocks as well.
 - **Anyone can mine.** No one needs permission, and no one needs coins already to take part.
 
-## What isn't decided yet
-
-The address format, the mining algorithm and its settings, the block time and size, the coin supply and fees aren't final. We'll publish them when they're settled.
-
 ## Limits we say out loud
 
 - Nobody outside the team has checked the design or the code yet.
@@ -81,7 +79,7 @@ The address format, the mining algorithm and its settings, the block time and si
 3. NIST, "NIST Releases First 3 Finalized Post-Quantum Encryption Standards", 13 August 2024. https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards
 4. NIST, FIPS 204, "Module-Lattice-Based Digital Signature Standard", August 2024. https://csrc.nist.gov/pubs/fips/204/final
 5. NIST, FIPS 205, "Stateless Hash-Based Digital Signature Standard", August 2024. https://csrc.nist.gov/pubs/fips/205/final
-6. NIST, IR 8547, "Transition to Post-Quantum Cryptography Standards", final version, October 2026. https://csrc.nist.gov/pubs/ir/8547/final
+6. NIST, IR 8547, "Transition to Post-Quantum Cryptography Standards", final version, 2026. https://csrc.nist.gov/pubs/ir/8547/final
 7. IETF, RFC 8032, "Edwards-Curve Digital Signature Algorithm (EdDSA)", 2017. https://www.rfc-editor.org/rfc/rfc8032
 
 ---
